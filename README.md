@@ -19,23 +19,25 @@ A responsive engineering portfolio built with the Next.js App Router to present 
 
 ## Highlights
 
-- Reusable sections for introduction, experience/education, technical skills, projects and contact.
+- Reusable sections for introduction, education and credentials, technical skills, projects and contact.
 - Project cards with technology badges and repository links where available.
 - Dedicated technical case-study pages for selected ML and AI systems.
-- Responsive HUD-inspired visual style, animated backgrounds and reusable Radix-based UI components.
+- Responsive, high-contrast dark theme with accessible navigation and a printable public résumé.
 - App Router layouts, shared typography and metadata.
 
 ## Featured engineering case studies
 
-The current site includes three projects with dedicated case-study routes:
+The current site includes five projects with dedicated case-study routes:
 
 | Project | Engineering focus | Links |
 | --- | --- | --- |
 | Steam GameFinder | Semantic retrieval, intent parsing and hybrid ranking | [Repository](https://github.com/AnuragG-007/steam-games-search-recommend) · [Demo](https://steam-games-amg.vercel.app/) |
 | LegalWork.AI | Document extraction, domain-specific PEGASUS / LED inference and long-document summarization | [Repository](https://github.com/AnuragG-007/nlp-legal-document-summarizer) · [Demo](https://legalsum.vercel.app/) |
+| SportVision AI | YOLOv11 detection and segmentation, ONNX Runtime inference | [Repository](https://github.com/AnuragG-007/openCV-Sports-Analysis) · [Demo](https://open-cv-sports-analysis.vercel.app/) |
+| BookHub | Django REST, transactional PostgreSQL inventory, JWT and domain services | [Repository](https://github.com/AnuragG-007/bookly-store) |
 | QuantMind Alpha | Financial sequence modeling and API-driven analytical visualizations | [Repository](https://github.com/AnuragG-007/LSTM-financial-dashboard-build) · [Demo](https://stock-pred-lstm.vercel.app/) |
 
-The portfolio also contains additional project cards without linked repositories or case studies. Project details here describe the site content; the respective project repositories are the source of truth for current implementations.
+Project content is centralized in `lib/projects.ts`, and shared profile/credential data is in `lib/profile.ts`. Each project has its own case study with evidence, trade-offs and limitations. The résumé page is print-friendly and can be saved as a PDF through the browser. The respective repositories remain the source of truth for their implementations.
 
 ## Site architecture
 
@@ -87,9 +89,12 @@ app/
 ├── layout.tsx
 ├── page.tsx
 ├── globals.css
+├── resume/page.tsx
 └── projects/
     ├── legal-led-summarization/page.tsx
     ├── steam-games-recommendation-engine/page.tsx
+    ├── sportvision-ai/page.tsx
+    ├── bookhub/page.tsx
     └── stock-timeseries-analysis/page.tsx
 components/
 ├── navbar.tsx
@@ -99,15 +104,21 @@ components/
 ├── skills.tsx
 ├── projects.tsx
 ├── contact.tsx
+├── credentials.tsx
+├── project-case-study.tsx
+├── print-resume.tsx
 └── ui/
+lib/
+├── projects.ts
+└── profile.ts
 public/
 package.json
 ```
 
 ## Maintaining the portfolio
 
-- Update project cards in [components/projects.tsx](components/projects.tsx) and add case-study routes under `app/projects/`.
+- Update project records in [lib/projects.ts](lib/projects.ts) and add case-study routes under `app/projects/`.
 - Keep case studies aligned with the latest project implementation and verified results.
-- Add SportVision AI and BookHub case-study pages as the portfolio expands.
+- Maintain current certifications, achievements and educational details; new case studies should be supported by project evidence.
 - Improve accessibility, metadata, automated checks and performance; exclude generated `.next/` build artifacts from version control.
 

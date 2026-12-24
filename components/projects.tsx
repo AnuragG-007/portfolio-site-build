@@ -1,186 +1,55 @@
 import Link from "next/link";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-} from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Github, ExternalLink, FileText } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Github, Gamepad2, ScanLine, BookOpen, Scale, BarChart3 } from "lucide-react";
+import { projects } from "@/lib/projects";
 
-const projects = [
-    {
-    title: "Steam GameFinder — Semantic Game Recommendation Engine",
-    description:
-      "An AI-driven game discovery system that enables natural language-based search and recommendation of Steam games. The platform combines LLM-powered intent understanding, vector embeddings, and hybrid ranking to deliver context-aware, explainable recommendations.",
-    tech: [
-      "Python",
-      "LLMs (LLaMA)",
-      "Semantic Search",
-      "Vector Databases (Pinecone)",
-      "Hybrid Ranking Systems",
-      "FastAPI",
-    ],
-    github: "https://github.com/AnuragG-007/steam-games-search-recommend",
-    demo: "https://steam-games-amg.vercel.app/",
-    blog: "/projects/steam-games-recommendation-engine",
-  },
-  {
-    title: "LegalWork.AI — Legal Document Summarization System",
-    description:
-      "An AI-powered legal NLP system for summarizing legislative bills, judicial & court hearings, and legal transcripts. The platform leverages fine-tuned large language models to generate structured, research-grade summaries for faster legal analysis and decision-making.",
-    tech: [
-      "Python",
-      "LLM Fine-Tuning",
-      "Hugging Face Transformers",
-      "LED / Long-Context Models",
-      "NLP",
-      "FastAPI",
-    ],
-    github: "https://github.com/AnuragG-007/nlp-legal-document-summarizer",
-    demo: "https://legalsum.vercel.app/",
-    blog: "/projects/legal-led-summarization",
-  },
-  {
-    title: "QuantMind Alpha — AI-Driven Financial Forecasting Terminal",
-    description:
-      "A FastAPI-powered backend for real-time financial time-series forecasting and analysis, delivering predictive insights for stocks and market data through scalable APIs.",
-    tech: [
-      "Python",
-      "FastAPI",
-      "Deep Learning (LSTM)",
-      "Time Series Forecasting",
-      "Docker",
-      "Hugging Face Spaces",
-    ],
-    github: "https://github.com/AnuragG-007/LSTM-financial-dashboard-build",
-    demo: "https://stock-pred-lstm.vercel.app",
-    blog: "/projects/stock-timeseries-analysis",
-  },
-  {
-    title: "Sentiment Analysis Engine",
-    description:
-      "Custom BERT-based sentiment classifier trained on domain-specific data with 94% accuracy.",
-    tech: ["BERT", "Hugging Face", "PyTorch", "MLflow", "AWS"],
-  },
-  {
-    title: "Image Segmentation Platform",
-    description:
-      "Scalable segmentation service using U-Net architecture for medical imaging applications.",
-    tech: ["U-Net", "TensorFlow", "FastAPI", "PostgreSQL", "Docker"],
-  },
-];
+const icons = [Gamepad2, ScanLine, BookOpen, Scale, BarChart3];
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-24 px-6">
-      <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
-        <div className="relative mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold uppercase tracking-tight">
-            <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-              Featured Projects
-            </span>
-          </h2>
-          <div className="flex items-center gap-2 mt-3">
-            <div className="w-2 h-2 bg-cyan-400" />
-            <div className="flex-1 h-[2px] bg-gradient-to-r from-cyan-400 via-purple-500 to-transparent" />
-          </div>
+    <section id="projects" className="scroll-mt-28 border-t border-white/10 py-16 sm:py-20">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Selected projects</h2>
+          <p className="mt-2 max-w-xl text-slate-400">Working implementations, measurable results, and engineering decisions.</p>
         </div>
-
-        {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project, idx) => (
-            <Card
-              key={idx}
-              className="relative bg-[#0a0f1e]/40 border-2 border-cyan-500/20 backdrop-blur-sm hover:border-purple-500/50 transition-all duration-300 group overflow-hidden flex flex-col"
-            >
-              {/* Corner accents */}
-              <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-cyan-400/40" />
-              <div className="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-purple-400/40" />
-              <div className="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-cyan-400/40" />
-              <div className="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-purple-400/40" />
-
-              <CardHeader>
-                <CardTitle className="text-xl text-cyan-300 uppercase tracking-wide font-mono">
-                  {project.title}
-                </CardTitle>
-                <CardDescription className="text-gray-400 font-mono text-sm">
-                  {project.description}
-                </CardDescription>
-              </CardHeader>
-
-              <CardContent className="flex-1 flex flex-col justify-between gap-4">
-                {/* Tech stack */}
-                <div className="flex flex-wrap gap-2">
-                  {project.tech.map((tech, techIdx) => (
-                    <Badge
-                      key={techIdx}
-                      variant="outline"
-                      className="text-xs border-purple-500/30 text-purple-300 bg-purple-500/5 font-mono uppercase"
-                    >
-                      {tech}
-                    </Badge>
+        <a href="https://github.com/AnuragG-007?tab=repositories" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-cyan-300 hover:text-cyan-100">All repositories <ArrowUpRight size={16} /></a>
+      </div>
+      <div className="grid gap-5 md:grid-cols-2">
+        {projects.map((project, index) => {
+          const Icon = icons[index] || Gamepad2;
+          return (
+            <article key={project.slug} className={"group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#101827] transition hover:border-cyan-400/40 " + (index === 0 ? "md:col-span-2" : "")}>
+              <div className={"flex flex-1 flex-col gap-6 p-6 sm:p-7 " + (index === 0 ? "md:grid md:grid-cols-[1.2fr_1fr] md:items-center md:gap-10" : "")}>
+                <div>
+                  <div className="mb-4 flex items-center gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cyan-400/10 text-cyan-300"><Icon size={21} /></span>
+                    <span className="text-xs font-medium uppercase tracking-wide text-cyan-300/90">{project.category}</span>
+                  </div>
+                  <Link href={"/projects/" + project.slug} className="group/title inline-flex items-center gap-2">
+                    <h3 className="text-2xl font-bold tracking-tight text-white group-hover/title:text-cyan-300">{project.title}</h3>
+                    <ArrowRight size={19} className="text-slate-500 transition group-hover/title:translate-x-1 group-hover/title:text-cyan-300" />
+                  </Link>
+                  <p className="mt-1 text-sm font-medium text-slate-400">{project.subtitle}</p>
+                  <p className="mt-3 leading-relaxed text-slate-300">{project.description}</p>
+                  <div className="mt-5 flex flex-wrap gap-2">{project.stack.map((tag) => <span key={tag} className="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs text-slate-300">{tag}</span>)}</div>
+                </div>
+                <dl className={"grid gap-3 " + (index === 0 ? "grid-cols-1 sm:grid-cols-3 md:grid-cols-1" : "grid-cols-3")}>
+                  {project.stats.map(({ value, label }) => (
+                    <div key={label} className="min-w-0 rounded-lg border border-white/10 bg-[#0a101c] px-3 py-3">
+                      <dt className="text-xs leading-snug text-slate-400">{label}</dt>
+                      <dd className="mt-1 break-words text-lg font-semibold tracking-tight text-white sm:text-xl">{value}</dd>
+                    </div>
                   ))}
-                </div>
-
-                {/* Buttons */}
-                <div className="flex gap-3">
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1"
-                    >
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        className="w-full border-2 border-cyan-500/40 text-cyan-400 hover:bg-cyan-500/10 font-mono uppercase text-xs tracking-wider"
-                      >
-                        <Github className="mr-1 h-3 w-3" />
-                        Code
-                      </Button>
-                    </a>
-                  )}
-
-                  {project.demo && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1"
-                    >
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        className="w-full border-2 border-purple-500/40 text-purple-400 hover:bg-purple-500/10 font-mono uppercase text-xs tracking-wider"
-                      >
-                        <ExternalLink className="mr-1 h-3 w-3" />
-                        Demo
-                      </Button>
-                    </a>
-                  )}
-
-                  {project.blog && (
-                    <Link href={project.blog} className="flex-1">
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        className="w-full border-2 border-pink-500/40 text-pink-400 hover:bg-pink-500/10 font-mono uppercase text-xs tracking-wider"
-                      >
-                        <FileText className="mr-1 h-3 w-3" />
-                        Blog
-                      </Button>
-                    </Link>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+                </dl>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-white/10 px-6 py-4 sm:px-7 text-sm">
+                <Link href={"/projects/" + project.slug} className="inline-flex items-center gap-1.5 font-semibold text-cyan-300 hover:text-cyan-100">Case study <ArrowRight size={16} /></Link>
+                <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white"><Github size={16} /> Code</a>
+                {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white">Live demo <ArrowUpRight size={15} /></a>}
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );
