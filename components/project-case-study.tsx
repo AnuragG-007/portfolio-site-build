@@ -1,3 +1,4 @@
+import Artwork from "./artwork"
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import type { Project } from "@/lib/projects";
@@ -9,7 +10,7 @@ export default function ProjectCaseStudy({ project }: { project: Project }) {
   return (
     <>
       <Navbar />
-      <main id="main-content" className="mx-auto max-w-5xl px-5 pb-20 pt-10 sm:px-8 sm:pt-14">
+      <main id="main-content" className="study mx-auto max-w-5xl px-5 pb-20 pt-10 sm:px-8 sm:pt-14">
         <Link href="/#projects" className="inline-flex items-center gap-2 text-sm font-medium text-cyan-300 hover:text-white"><ArrowLeft size={16} /> Back to projects</Link>
         <header className="mb-10 mt-8">
           <p className="text-sm font-medium text-cyan-300">{project.category}</p>
@@ -23,9 +24,10 @@ export default function ProjectCaseStudy({ project }: { project: Project }) {
             {project.secondary && <a href={project.secondary.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-white/20 px-4 py-3 text-sm font-semibold text-white hover:border-cyan-300">{project.secondary.label} <ArrowUpRight size={16} /></a>}
           </div>
         </header>
-        <dl className="grid gap-3 rounded-2xl border border-white/10 bg-[#101827] p-4 sm:grid-cols-3 sm:p-5">
+        <div className="mb-8"><Artwork slug={project.slug}/></div>
+        <dl className="grid gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 sm:grid-cols-3 sm:p-5">
           {project.stats.map(({ value, label }) => (
-            <div key={label} className="rounded-xl bg-[#0a101c] p-4">
+            <div key={label} className="rounded-xl bg-black/20 p-4">
               <dt className="text-sm text-slate-400">{label}</dt>
               <dd className="mt-1 text-2xl font-semibold tracking-tight text-white sm:text-3xl">{value}</dd>
             </div>
@@ -35,7 +37,7 @@ export default function ProjectCaseStudy({ project }: { project: Project }) {
           <h2 className="mb-5 text-2xl font-bold tracking-tight text-white sm:text-3xl">System workflow</h2>
           <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {project.pipeline.map((step, index) => (
-              <li key={step.title} className="relative rounded-xl border border-white/10 bg-[#101827] p-5">
+              <li key={step.title} className="relative rounded-xl border border-white/10 bg-white/5 p-5">
                 <span className="mb-3 inline-flex h-7 w-7 items-center justify-center rounded-md bg-cyan-400/10 text-sm font-semibold text-cyan-300">{index + 1}</span>
                 <h3 className="font-semibold text-white">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-400">{step.detail}</p>
@@ -54,14 +56,14 @@ export default function ProjectCaseStudy({ project }: { project: Project }) {
             </section>
           ))}
         </div>
-        <section className="mt-10 rounded-xl border border-white/10 bg-[#101827] p-6">
+        <section className="mt-10 rounded-xl border border-white/10 bg-white/5 p-6">
           <h2 className="mb-2 text-lg font-semibold text-white">Limitations & next steps</h2>
           <p className="leading-relaxed text-slate-300">{project.limitations}</p>
         </section>
         <section className="mt-12 border-t border-white/10 pt-8">
           <h2 className="mb-4 text-xl font-semibold text-white">Other projects</h2>
           <div className="grid gap-3 sm:grid-cols-2">
-            {others.map((item) => <Link key={item.slug} href={"/projects/" + item.slug} className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-[#101827] p-4 text-sm font-semibold text-slate-200 hover:border-cyan-400/40 hover:text-white">{item.title} <ArrowRight size={17} className="shrink-0 text-cyan-300" /></Link>)}
+            {others.map((item) => <Link key={item.slug} href={"/projects/" + item.slug} className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/5 p-4 text-sm font-semibold text-slate-200 hover:border-cyan-400/40 hover:text-white">{item.title} <ArrowRight size={17} className="shrink-0 text-cyan-300" /></Link>)}
           </div>
         </section>
       </main>

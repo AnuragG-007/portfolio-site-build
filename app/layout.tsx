@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Analytics } from "@vercel/analytics/next";
+import { DM_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
+
+const sans = DM_Sans({ subsets:["latin"], variable:"--dm", display:"swap" });
+const serif = Instrument_Serif({ subsets:["latin"], weight:"400", style:"italic", variable:"--instrument", display:"swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://anurag-g-portfolio.vercel.app"),
@@ -19,7 +23,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en" className="dark">
-      <body className="antialiased">
+      <body className={[sans.variable, serif.variable, "antialiased"].join(" ")}>
         {children}
         <Analytics />
       </body>

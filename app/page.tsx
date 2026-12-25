@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main id="main-content" className="mx-auto max-w-7xl px-5 sm:px-8">
+      <main id="main-content" className="wrap home">
         <Hero />
         <Projects />
         <About />
