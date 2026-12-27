@@ -34,7 +34,7 @@ The current site includes five projects with dedicated case-study routes:
 | Steam GameFinder | Semantic retrieval, intent parsing and hybrid ranking | [Repository](https://github.com/AnuragG-007/steam-games-search-recommend) · [Demo](https://steam-games-amg.vercel.app/) |
 | LegalWork.AI | Document extraction, domain-specific PEGASUS / LED inference and long-document summarization | [Repository](https://github.com/AnuragG-007/nlp-legal-document-summarizer) · [Demo](https://legalsum.vercel.app/) |
 | SportVision AI | YOLOv11 detection and segmentation, ONNX Runtime inference | [Repository](https://github.com/AnuragG-007/openCV-Sports-Analysis) · [Demo](https://open-cv-sports-analysis.vercel.app/) |
-| BookHub | Django REST, transactional PostgreSQL inventory, JWT and domain services | [Repository](https://github.com/AnuragG-007/bookly-store) |
+| BookHub | Live bookstore with shared inventory, checkout retry protection, and seller-confirmed returns | [Repository](https://github.com/AnuragG-007/bookly-store) · [Live demo](https://bookly-store-omega.vercel.app/) |
 | QuantMind Alpha | Financial sequence modeling and API-driven analytical visualizations | [Repository](https://github.com/AnuragG-007/LSTM-financial-dashboard-build) · [Demo](https://stock-pred-lstm.vercel.app/) |
 
 Project content is centralized in `lib/projects.ts`, and shared profile/credential data is in `lib/profile.ts`. Each project has its own case study with evidence, trade-offs and limitations. The résumé page is print-friendly and can be saved as a PDF through the browser. The respective repositories remain the source of truth for their implementations.
