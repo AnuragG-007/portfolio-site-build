@@ -27,16 +27,14 @@ A responsive engineering portfolio built with the Next.js App Router to present 
 
 ## Featured engineering case studies
 
-The current site includes eight projects with dedicated case-study routes:
+The current site includes six projects with dedicated case-study routes:
 
 | Project | Engineering focus | Links |
 | --- | --- | --- |
 | Waymark | LangGraph, MCP, and constraint-aware itinerary comparison | [Repository](https://github.com/AnuragG-007/waymark-travel) · [Demo](https://waymark-travel-woad.vercel.app/) |
-| SportVision Model Training | YOLO11 training, validation, and ONNX export | [Repository](https://github.com/AnuragG-007/sportsvision-cv-training) |
-| LegalWork.AI Research | Extractive baselines, fine-tuning, and evaluation protocols | [Repository](https://github.com/AnuragG-007/LegalWork-AI-Research) |
 | Steam GameFinder | Semantic retrieval, intent parsing and hybrid ranking | [Repository](https://github.com/AnuragG-007/steam-games-search-recommend) · [Demo](https://steam-games-amg.vercel.app/) |
-| LegalWork.AI | Document extraction, domain-specific PEGASUS / LED inference and long-document summarization | [Repository](https://github.com/AnuragG-007/nlp-legal-document-summarizer) · [Demo](https://legalsum.vercel.app/) |
-| SportVision AI | YOLOv11 detection and segmentation, ONNX Runtime inference | [Repository](https://github.com/AnuragG-007/openCV-Sports-Analysis) · [Demo](https://open-cv-sports-analysis.vercel.app/) |
+| LegalWork.AI | Document extraction, domain-specific PEGASUS / LED inference and long-document summarization | [Repository](https://github.com/AnuragG-007/nlp-legal-document-summarizer) · [Demo](https://legalsum.vercel.app/) · [Research repository](https://github.com/AnuragG-007/LegalWork-AI-Research) |
+| SportVision AI | YOLOv11 detection and segmentation, ONNX Runtime inference | [Repository](https://github.com/AnuragG-007/openCV-Sports-Analysis) · [Demo](https://open-cv-sports-analysis.vercel.app/) · [Training repository](https://github.com/AnuragG-007/sportsvision-cv-training) |
 | BookHub | Live bookstore with shared inventory, checkout retry protection, and seller-confirmed returns | [Repository](https://github.com/AnuragG-007/bookly-store) · [Live demo](https://bookly-store-omega.vercel.app/) |
 | QuantMind Alpha | Financial sequence modeling and API-driven analytical visualizations | [Repository](https://github.com/AnuragG-007/LSTM-financial-dashboard-build) · [Demo](https://stock-pred-lstm.vercel.app/) |
 
@@ -98,8 +96,6 @@ app/
     ├── steam-games-recommendation-engine/page.tsx
     ├── sportvision-ai/page.tsx
     ├── waymark-travel/page.tsx
-    ├── sportvision-training/page.tsx
-    ├── legalwork-research/page.tsx
     ├── bookhub/page.tsx
     └── stock-timeseries-analysis/page.tsx
 components/
