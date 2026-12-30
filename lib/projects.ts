@@ -16,6 +16,210 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    "slug": "waymark-travel",
+    "title": "Waymark",
+    "subtitle": "Constraint-aware trip planning",
+    "category": "Agentic AI / backend systems",
+    "description": "A travel planner that turns a destination, dates, interests, and budget into a day-by-day itinerary with comparable routes.",
+    "stack": [
+      "LangGraph",
+      "MCP",
+      "FastAPI",
+      "PostgreSQL",
+      "Next.js",
+      "TypeScript"
+    ],
+    "github": "https://github.com/AnuragG-007/waymark-travel",
+    "demo": "https://waymark-travel-woad.vercel.app/",
+    "stats": [
+      {
+        "value": "6",
+        "label": "LangGraph nodes"
+      },
+      {
+        "value": "5",
+        "label": "MCP tools"
+      },
+      {
+        "value": "Up to 4",
+        "label": "Itinerary options"
+      }
+    ],
+    "pipeline": [
+      {
+        "title": "Research",
+        "detail": "Collect sourced sights and forecast data. Rank known candidates using the traveler’s interests."
+      },
+      {
+        "title": "Schedule",
+        "detail": "Build a draft around the dates, opening hours, transfers, and estimated costs."
+      },
+      {
+        "title": "Validate",
+        "detail": "Check the itinerary and budget. Allow one budget-aware repair pass when the draft fails validation."
+      },
+      {
+        "title": "Compare and save",
+        "detail": "Find feasible alternatives and store trip revisions and workflow checkpoints in PostgreSQL."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Where the model fits",
+        "paragraphs": [
+          "FastAPI starts a FastMCP worker and connects over stdio. The tools return structured data for discovery, weather, scheduling, validation, and route comparison. Gemini or Groq can help rank sourced candidates. Python checks scheduling and budget constraints, and deterministic ordering is available without a model."
+        ]
+      },
+      {
+        "title": "Compare trade-offs within the same brief",
+        "paragraphs": [
+          "A bounded search looks for distinct options that trade off cost, coverage, pace, and local travel time. When the inputs allow it, the planner includes outbound and return travel. Users can replace a stop, review the revision, and reopen saved trips."
+        ]
+      },
+      {
+        "title": "Development benchmark",
+        "paragraphs": [
+          "The repository reports a historical local run of 20 sequential requests with 327 ms median latency and 479 ms p95. All 76 returned routes passed the tested constraints. The timing excluded startup, guide lookup, forecast calls, and live model calls."
+        ]
+      }
+    ],
+    "limitations": "Travel costs are estimates. Dated schedules, venue hours, availability, and booking prices should be confirmed with providers. The published latency figures describe the local benchmark."
+  },
+  {
+    "slug": "sportvision-training",
+    "title": "SportVision Model Training",
+    "subtitle": "YOLO11 training, evaluation, and ONNX export",
+    "category": "Computer vision / model development",
+    "description": "The training pipeline behind SportVision AI uses separate models for football instance segmentation and Formula 1 car detection.",
+    "stack": [
+      "Python",
+      "PyTorch",
+      "Ultralytics",
+      "YOLO11",
+      "ONNX",
+      "Kaggle"
+    ],
+    "github": "https://github.com/AnuragG-007/sportsvision-cv-training",
+    "secondary": {
+      "label": "Deployed inference app",
+      "href": "https://open-cv-sports-analysis.vercel.app/"
+    },
+    "stats": [
+      {
+        "value": "94.69%",
+        "label": "Football box mAP@50"
+      },
+      {
+        "value": "80.17%",
+        "label": "Football mask mAP@50"
+      },
+      {
+        "value": "93.49%",
+        "label": "F1 box mAP@50"
+      }
+    ],
+    "pipeline": [
+      {
+        "title": "Prepare labels",
+        "detail": "Use versioned Roboflow datasets with four football classes and ten Formula 1 team classes."
+      },
+      {
+        "title": "Fine-tune",
+        "detail": "Train YOLO11x-seg for 60 epochs and YOLO11l for 50 epochs with AdamW, augmentation, and mixed precision."
+      },
+      {
+        "title": "Evaluate",
+        "detail": "Inspect validation logs, curves, and confusion matrices, including box and mask quality."
+      },
+      {
+        "title": "Export",
+        "detail": "Reload the best checkpoints and export separate dynamic-shape FP32 ONNX models."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Two tasks, two model outputs",
+        "paragraphs": [
+          "Football needs boxes and pixel masks for players, goalkeepers, referees, and the ball. Formula 1 needs boxes and team labels for cars, so detection is sufficient. The companion app serves both outputs through ONNX Runtime, OpenCV, and FastAPI."
+        ]
+      },
+      {
+        "title": "What the validation results show",
+        "paragraphs": [
+          "The committed final-epoch CSVs show 45.62% football mask mAP@50–95 and 77.27% Formula 1 box mAP@50–95. The stricter overlap thresholds show a larger gap for mask boundaries than for Formula 1 boxes."
+        ]
+      }
+    ],
+    "limitations": "The figures come from final-epoch validation. An independent assessment on held-out matches and races, plus ONNX latency and memory benchmarks, would measure generalization and serving performance."
+  },
+  {
+    "slug": "legalwork-research",
+    "title": "LegalWork.AI Research",
+    "subtitle": "Extractive baselines and domain-adapted transformers",
+    "category": "NLP / model evaluation",
+    "description": "A research archive for legal summarization that documents BillSum preprocessing, extractive baselines, resumed PEGASUS and LED fine-tuning, and evaluation protocols.",
+    "stack": [
+      "Python",
+      "PyTorch",
+      "Hugging Face",
+      "PEGASUS",
+      "Longformer LED",
+      "BillSum"
+    ],
+    "github": "https://github.com/AnuragG-007/LegalWork-AI-Research",
+    "secondary": {
+      "label": "Evaluation notes",
+      "href": "https://github.com/AnuragG-007/LegalWork-AI-Research/blob/main/docs/EVALUATION.md"
+    },
+    "stats": [
+      {
+        "value": "18,949",
+        "label": "Processed BillSum training records"
+      },
+      {
+        "value": "7",
+        "label": "Extractive baselines"
+      },
+      {
+        "value": "0.8861",
+        "label": "PEGASUS BERTScore F1 on 500 documents"
+      }
+    ],
+    "pipeline": [
+      {
+        "title": "Prepare",
+        "detail": "Clean legislative text and preserve section boundaries, citation patterns, and document statistics."
+      },
+      {
+        "title": "Compare baselines",
+        "detail": "Measure term and graph-based sentence selection methods such as TF-IDF, TextRank, and LexRank."
+      },
+      {
+        "title": "Resume training",
+        "detail": "Use mixed precision, dynamic padding, and gradient accumulation to fine-tune PEGASUS and LED from earlier checkpoints."
+      },
+      {
+        "title": "Evaluate",
+        "detail": "Document standard and custom metrics with their sample sizes and reference-access constraints."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Long documents and context limits",
+        "paragraphs": [
+          "PEGASUS groups sentences into token-budgeted chunks. LED uses longer paragraph groups and overlapping windows for large sections. The supplied notebooks document resumed training stages. The research archive links the published checkpoints and companion application."
+        ]
+      },
+      {
+        "title": "Interpret the scores in context",
+        "paragraphs": [
+          "The LED evaluator reports 0.8896 BERTScore F1 on 1,000 documents, but it uses gold summaries to rank intermediate outputs. That result is reference-assisted. The PEGASUS evaluator uses a different sample size, and the extractive notebook’s custom overlap scores are distinct from standard ROUGE F1."
+        ]
+      }
+    ],
+    "limitations": "Judicial-model scores come from the academic report. The archive includes neither the judgment training notebook nor a reference-free head-to-head evaluation across all models."
+  },
+  {
     slug: "steam-games-recommendation-engine",
     title: "Steam GameFinder",
     subtitle: "Agentic RAG & semantic recommendation engine",
@@ -48,6 +252,7 @@ export const projects: Project[] = [
     stack: ["PyTorch", "YOLOv11", "OpenCV", "ONNX Runtime", "FastAPI", "Next.js"],
     github: "https://github.com/AnuragG-007/openCV-Sports-Analysis",
     demo: "https://open-cv-sports-analysis.vercel.app/",
+    secondary: { label: "Training repository", href: "https://github.com/AnuragG-007/sportsvision-cv-training" },
     stats: [{ value: "94.7%", label: "Football box mAP@50" }, { value: "80.2%", label: "Football mask mAP@50" }, { value: "93.5%", label: "F1 detection mAP@50" }],
     pipeline: [
       { title: "Upload", detail: "FastAPI receives an image or video and selects the sport mode." },
